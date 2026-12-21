@@ -21,12 +21,12 @@ jobs:
     name: forge
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           submodules: recursive
 
       - name: Install Foundry
-        uses: foundry-rs/foundry-toolchain@v1
+        uses: foundry-rs/foundry-toolchain@dba66c27052e63476d886f22216e119ba7e615bf # v1.9.2
 
       - name: Build (check contract sizes)
         run: forge build --sizes
@@ -39,20 +39,20 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout davinci-contracts
-        uses: actions/checkout@v4
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           path: davinci-contracts
           submodules: recursive
 
       - name: Checkout davinci-zkvm
-        uses: actions/checkout@v4
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: vocdoni/davinci-zkvm
           ref: v0.5.0
           path: davinci-zkvm
 
       - name: Checkout davinci-circom (artifacts only)
-        uses: actions/checkout@v4
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: vocdoni/davinci-circom
           # Same pin as davinci-sequencer's CI: the ballot VK the vectors hash.
@@ -62,7 +62,7 @@ jobs:
             artifacts
 
       - name: Set up Go
-        uses: actions/setup-go@v5
+        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         with:
           go-version-file: davinci-contracts/test/vectors/go.mod
 
